@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -43,32 +44,28 @@ namespace PairClass
         }
 
         /// <summary>
-        /// Перемножение двух пар чисел
+        /// Перегрузка оператора перемножения пар чисел
         /// </summary>
-        /// <param name="pair1" - Первая пара чисел></param>
-        /// <param name="pair2" - Вторая пара чисел></param>
-        /// <returns></returns>
-        public Pair Mult(Pair pair1, Pair pair2)
+        /// <param name="_pair1" Первая пара чисел></param>
+        /// <param name="_pair2" Вторая пара чисел></param>
+        /// <returns>Возвращает одну перемноженную пару чисел</returns>
+        public static Pair operator *(Pair _pair1, Pair _pair2)
         {
-            int result1 = pair1.Firstnumber * pair2.Firstnumber;
-            int result2 = pair1.Secondnumber * pair2.Secondnumber;
-            Pair result = new Pair(result1, result2);
+            Pair result = new Pair(0,0);
+            result.Firstnumber = _pair1.Firstnumber * _pair2.Firstnumber;
+            result.Secondnumber = _pair1.Secondnumber * _pair2.Secondnumber; ;
             return result;
         }
-        
         /// <summary>
-        /// Удваивает числа пары
+        /// Перегрузка оператора инкремента удвоения пары чисел
         /// </summary>
-        /// <param name="oldPair"></param>
-        /// <returns></returns>
-        public Pair DoublingUp(Pair oldPair)
+        /// <param name="pair"></param>
+        /// <returns>Возвращает удвоенную пару чисел</returns>
+        public static Pair operator ++(Pair pair)
         {
-            int a = oldPair.Firstnumber;
-            int b = oldPair.Secondnumber;
-            first = a * 2;
-            second = b * 2;
-            Pair newPair = new Pair(first, second);
-            return newPair;
+            pair.Firstnumber = pair.Firstnumber*2;
+            pair.Secondnumber = pair.Secondnumber*2;
+            return pair;
         }
     }
 }
