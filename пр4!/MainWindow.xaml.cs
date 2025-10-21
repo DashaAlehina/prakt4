@@ -10,8 +10,9 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using PairClass;
+using RightAngledClass;
 
-namespace пр4_
+namespace пр6_
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
@@ -21,84 +22,85 @@ namespace пр4_
         public MainWindow()
         {
             InitializeComponent();
+            
         }
+        int firstCatet;
+        int secondCatet;
+        RightAngled triangle = null;
 
-        //Перемножение пар
-        private void btnMult_Click(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// Кнопка нахождения гипотенузы прямоугольника
+        /// </summary>
+        private void btnHipo_Click(object sender, RoutedEventArgs e)
         {
-            int a, b, c, d;
-            bool f1, f2, f3, f4;
-            f1 = Int32.TryParse(tbA.Text, out a);
-            f2 = Int32.TryParse(tbB.Text, out b);
-            f3 = Int32.TryParse(tbC.Text, out c);
-            f4 = Int32.TryParse(tbD.Text, out d);
-            if (f1 == true &&  f2 == true && f3 == true && f4 == true)
+            if (triangle != null)
             {
-                Pair _pair1 = new Pair(a, b);
-                Pair _pair2 = new Pair(c, d);
-                Pair pairRez = new Pair(0,0);
-                pairRez = pairRez.Mult(_pair1, _pair2);
-                tbRez1.Text = pairRez.Firstnumber.ToString();
-                tbRez2.Text = pairRez.Secondnumber.ToString(); 
+                double hipo = triangle.Hypotenuse;
+                tbRezHipo.Text = hipo.ToString();
             }
-            else MessageBox.Show("Введите заполните пары числами");
+            else MessageBox.Show("Введите числа и сохраните их с помощью кнопки");
         }
 
-        //Удвоение чисел первой пары
-        private void btnDoubleFirst_Click(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// Кнопка сохранения введенных пользователем чисел
+        /// </summary>
+        private void btnSave_Click(object sender, RoutedEventArgs e)
         {
-            int a, b;
             bool f1, f2;
-            f1 = Int32.TryParse(tbA.Text, out a);
-            f2 = Int32.TryParse(tbB.Text, out b);
-            if (f1 == true && f2 == true)
+            f1 = Int32.TryParse(tbFirstCatet.Text, out firstCatet);
+            f2 = Int32.TryParse(tbSecondCatet.Text, out secondCatet);
+            if (f1 == true && f2 == true && firstCatet > 0 && secondCatet > 0 && firstCatet % 2 == 0 && secondCatet % 2 == 0)
             {
-                Pair pair1 = new Pair(a, b);
-                pair1 = pair1.DoublingUp(pair1);
-                tbA.Text = pair1.Firstnumber.ToString();
-                tbB.Text = pair1.Secondnumber.ToString();
+                triangle = new RightAngled(firstCatet, secondCatet);
             }
-            else MessageBox.Show("Введите первую пару чисел");
+            else
+            {
+                MessageBox.Show("Введите целые четные положительные числа");
+            }
         }
 
-        //Удвоение чисел второй пары
-        private void btnDoubleSecond_Click(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// Кнопка нахождения площади прямоугольного треугольника
+        /// </summary>
+        private void btnSquare_Click(object sender, RoutedEventArgs e)
         {
-            int c, d;
-            bool f3, f4;
-            f3 = Int32.TryParse(tbC.Text, out c);
-            f4 = Int32.TryParse(tbD.Text, out d);
-            if (f3 == true && f4 == true)
+            if (triangle != null)
             {
-                Pair pair2 = new Pair(c, d);
-                pair2 = pair2.DoublingUp(pair2);
-                tbC.Text = pair2.Firstnumber.ToString();
-                tbD.Text = pair2.Secondnumber.ToString();
+                double S = triangle.Square();
+                tbRezSquare.Text = S.ToString();
             }
-            else MessageBox.Show("Введите вторую пару чисел");
+            else MessageBox.Show("Введите числа и сохраните их с помощью кнопки");
+
         }
 
-        //Кнопка очищения всех полей
+        /// <summary>
+        /// Кнопка очищения всех полей программы
+        /// </summary>
         private void btnClear_Click(object sender, RoutedEventArgs e)
         {
-            tbA.Clear();
-            tbB.Clear();
-            tbC.Clear();
-            tbD.Clear();
-            tbRez1.Clear();
-            tbRez2.Clear();
+            tbFirstCatet.Clear();
+            tbSecondCatet.Clear();
+            tbRezHipo.Clear();
+            tbRezSquare.Clear();
+            triangle = null;
+            int firstCatet = 0;
+            int secondCatet = 0;
         }
 
-        //Кнопка выхода из программы
+        /// <summary>
+        /// Кнопка информации о программе
+        /// </summary>
+        private void btnInfo_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Разработчик: Алехина Дарья \nГруппа: ИСП-31 \nПрактическая работа №6 \n  Использовать класс Pair (пара четных чисел). Определить производный класс треугольник RightAngled с полями-катетами. Определить методы вычисления гипотенузы и площади треугольника. ");
+        }
+
+        /// <summary>
+        /// Кнопка выхода из программы
+        /// </summary>
         private void btnExit_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
-        }
-
-        //Кнопка информации о программе
-        private void btnInfo_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Разработчик: Алехина Дарья \nГруппа: ИСП-31 \nПрактическая работа №4 \n Создать класс Pair (пара четных чисел). Создать необходимые методы и свойства. Определить метод перемножения пар (а, b) * (с, d) = (а * c, b * d). Создать перегруженный метод для удвоения пары чисел.");
         }
     }
 }
